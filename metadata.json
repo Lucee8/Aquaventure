@@ -1,0 +1,6 @@
+{
+  "name": "Aquaventure Boat Safaris",
+  "description": "Discover the beauty of the ocean with Aquaventure Boat Safaris. Scenic coastal boat safaris, island escapes, mangrove backwater cruises, and sunset voyages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

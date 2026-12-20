@@ -1,0 +1,71 @@
+import {Star} from 'lucide-react';
+import {SITE_CONFIG} from '../config/siteConfig';
+
+export function ReviewsSection() {
+  return (
+    <section
+      id="reviews"
+      aria-labelledby="reviews-heading"
+      className="bg-white py-20 sm:py-24 lg:py-28 scroll-mt-16"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-slate-200">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
+              Customer Reviews
+            </p>
+            <h2
+              id="reviews-heading"
+              className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
+              style={{fontSize: 'clamp(1.9rem, 3.2vw, 2.65rem)'}}
+            >
+              Stories from future voyages.
+            </h2>
+          </div>
+
+          <p className="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed">
+            Sample review placeholders are shown below. Replace these entries with
+            verified guest testimonials once your live tours are underway.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+          {SITE_CONFIG.sampleReviews.map((review) => (
+            <blockquote
+              key={review.id}
+              className="flex flex-col justify-between bg-[#F4F7FA] border border-slate-200/80 rounded-sm p-7 sm:p-8"
+            >
+              <div>
+                <div
+                  className="flex items-center gap-1 text-[#C2822A] mb-5"
+                  aria-label={`${review.rating} out of 5 star sample rating`}
+                >
+                  {Array.from({length: review.rating}).map((_, starIdx) => (
+                    <Star
+                      key={starIdx}
+                      className="w-4 h-4 fill-current"
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
+
+                <p className="font-display text-lg text-[#082032] leading-relaxed italic">
+                  &ldquo;{review.quote}&rdquo;
+                </p>
+              </div>
+
+              <footer className="mt-8 pt-5 border-t border-slate-200/90">
+                <p className="text-sm font-semibold text-[#082032]">
+                  {review.authorLabel}
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  {review.tripType} · Sample Placeholder
+                </p>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

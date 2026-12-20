@@ -1,0 +1,94 @@
+import {SITE_CONFIG} from '../config/siteConfig';
+
+export function Footer() {
+  return (
+    <footer className="bg-[#061826] text-slate-300 border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-14 sm:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          {/* Brand column */}
+          <div className="md:col-span-5">
+            <a
+              href="#top"
+              className="font-display text-2xl font-semibold text-white tracking-tight"
+            >
+              {SITE_CONFIG.brand.fullName}
+            </a>
+            <p className="mt-3 text-sm text-slate-300/85 leading-relaxed max-w-sm">
+              {SITE_CONFIG.brand.footerSummary}
+            </p>
+          </div>
+
+          {/* Quick links */}
+          <div className="md:col-span-2">
+            <h3 className="text-xs font-semibold tracking-[0.14em] text-[#E6C38E] uppercase mb-4">
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {SITE_CONFIG.navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="text-slate-300 hover:text-white transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="#booking"
+                  className="text-slate-300 hover:text-white transition-colors"
+                >
+                  Book Safari
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact details */}
+          <div className="md:col-span-3">
+            <h3 className="text-xs font-semibold tracking-[0.14em] text-[#E6C38E] uppercase mb-4">
+              Contact
+            </h3>
+            <ul className="space-y-2.5 text-sm text-slate-300/90">
+              <li>{SITE_CONFIG.contact.address}</li>
+              <li>{SITE_CONFIG.contact.phoneDisplay}</li>
+              <li>{SITE_CONFIG.contact.email}</li>
+              <li className="text-xs text-slate-400">
+                {SITE_CONFIG.contact.operatingHours}
+              </li>
+            </ul>
+          </div>
+
+          {/* Social links */}
+          <div className="md:col-span-2">
+            <h3 className="text-xs font-semibold tracking-[0.14em] text-[#E6C38E] uppercase mb-4">
+              Social
+            </h3>
+            <ul className="space-y-2.5 text-sm">
+              {SITE_CONFIG.social.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    className="text-slate-300 hover:text-white transition-colors"
+                  >
+                    {item.label}{' '}
+                    <span className="text-xs text-slate-400 block">{item.handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-400">
+          <p>
+            &copy; {SITE_CONFIG.brand.copyrightYear} {SITE_CONFIG.brand.fullName}. All
+            rights reserved.
+          </p>
+          <p>Replace placeholder details in site configuration before live launch.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

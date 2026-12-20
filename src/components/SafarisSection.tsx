@@ -1,0 +1,128 @@
+import {ArrowUpRight, MessageCircle} from 'lucide-react';
+import {buildWhatsAppUrl, SITE_CONFIG} from '../config/siteConfig';
+import {CoastalImage} from './CoastalImage';
+
+interface SafarisSectionProps {
+  onEnquireSafari: (safariTitle: string) => void;
+}
+
+export function SafarisSection({onEnquireSafari}: SafarisSectionProps) {
+  return (
+    <section
+      id="safaris"
+      aria-labelledby="safaris-heading"
+      className="bg-[#F4F7FA] py-20 sm:py-24 lg:py-28 scroll-mt-16 border-y border-slate-200/70"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {/* Section header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-slate-200">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
+              Safari Experiences
+            </p>
+            <h2
+              id="safaris-heading"
+              className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
+              style={{fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)'}}
+            >
+              Curated boat trips for calm mornings, islands, and open horizons.
+            </h2>
+          </div>
+
+          <p className="text-sm text-slate-600 max-w-sm leading-relaxed">
+            Below are editable sample itineraries with no fixed pricing shown. Share your
+            preferred date and group size to receive current schedules and rates.
+          </p>
+        </div>
+
+        {/* Asymmetric editorial grid */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          {SITE_CONFIG.experiences.map((safari, idx) => {
+            const isLead = idx === 0;
+            const waUrl = buildWhatsAppUrl(
+              `Hello ${SITE_CONFIG.brand.fullName}, I would like to enquire about the "${safari.title}" experience. Please share availability and rates.`
+            );
+
+            return (
+              <article
+                key={safari.id}
+                className={`group flex flex-col bg-white border border-slate-200/85 rounded-sm overflow-hidden transition-shadow duration-200 hover:shadow-[0_12px_32px_rgba(8,32,50,0.08)] ${
+                  isLead ? 'lg:col-span-7' : idx === 1 ? 'lg:col-span-5' : 'lg:col-span-6'
+                }`}
+              >
+                <div
+                  className={`relative overflow-hidden bg-[#0D2F49] ${
+                    isLead ? 'aspect-[16/10]' : 'aspect-[4/3]'
+                  }`}
+                >
+                  <CoastalImage
+                    src={safari.image}
+                    alt={safari.imageAlt}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                <div className="flex flex-col flex-1 p-6 sm:p-8">
+                  {/* Unboxed quiet metadata line */}
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
+                    <span className="tabular-nums text-[#0E7490] font-semibold">
+                      {safari.index}.
+                    </span>
+                    <span>{safari.duration}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{safari.groupNote}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{safari.priceLabel}</span>
+                  </div>
+
+                  <h3 className="mt-3 font-display text-2xl font-semibold text-[#082032] leading-snug tracking-tight">
+                    {safari.title}
+                  </h3>
+
+                  <p className="mt-3 text-[15px] text-slate-600 leading-relaxed flex-1">
+                    {safari.description}
+                  </p>
+
+                  {/* Hairline-separated quiet highlights */}
+                  <ul className="mt-5 pt-5 border-t border-slate-100 flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-medium text-slate-700">
+                    {safari.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-center gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="w-1 h-1 rounded-full bg-[#0E7490]"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Functional enquiry actions */}
+                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => onEnquireSafari(safari.title)}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#082032] hover:bg-[#0E7490] text-white text-sm font-semibold rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+                    >
+                      <span>Enquire Now</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
+
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#0E7490] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      <span>WhatsApp Enquiry</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
