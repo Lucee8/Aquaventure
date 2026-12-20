@@ -1,6 +1,5 @@
-import {useState} from 'react';
-import {ArrowRight, Clock, Compass} from 'lucide-react';
-import {SITE_CONFIG} from '../config/siteConfig';
+import {ArrowRight, Clock, MessageCircle, Waves} from 'lucide-react';
+import {buildWhatsAppUrl, SITE_CONFIG} from '../config/siteConfig';
 import {CoastalImage} from './CoastalImage';
 
 interface DestinationsSectionProps {
@@ -10,11 +9,6 @@ interface DestinationsSectionProps {
 export function DestinationsSection({
   onSelectDestinationBooking,
 }: DestinationsSectionProps) {
-  const [activeId, setActiveId] = useState<string>(SITE_CONFIG.destinations[0].id);
-
-  const activeDestination =
-    SITE_CONFIG.destinations.find((d) => d.id === activeId) ?? SITE_CONFIG.destinations[0];
-
   return (
     <section
       id="destinations"
@@ -22,138 +16,182 @@ export function DestinationsSection({
       className="bg-white py-20 sm:py-24 lg:py-28 scroll-mt-16"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="max-w-2xl mb-12 lg:mb-14">
-          <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
-            Coastal Destinations
-          </p>
-          <h2
-            id="destinations-heading"
-            className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
-            style={{fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)'}}
-          >
-            From tranquil backwaters to sweeping ocean horizons.
-          </h2>
-          <p className="mt-4 text-[15px] sm:text-base text-slate-600 leading-relaxed">
-            Select a stop along our sample coastal route to preview scenery and ideal
-            lighting conditions. Destination names are placeholders you can customize for
-            your exact shoreline.
+        {/* Section header */}
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-slate-200">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
+              Coastal Destinations
+            </p>
+            <h2
+              id="destinations-heading"
+              className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
+              style={{fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)'}}
+            >
+              Five scenic stops along the Konkan coast.
+            </h2>
+          </div>
+
+          <p className="text-sm text-slate-600 max-w-sm leading-relaxed">
+            Explore Sangam, Nivti, Dolphin, Lighthouse, and Moreshwar Island. Exact route
+            order and water activity availability depend on daily sea conditions and tides.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* Interactive route selector list */}
-          <div
-            role="tablist"
-            aria-label="Coastal destination stops"
-            className="lg:col-span-5 flex flex-col divide-y divide-slate-200 border-y border-slate-200"
-          >
-            {SITE_CONFIG.destinations.map((stop) => {
-              const isActive = stop.id === activeDestination.id;
+        {/* Balanced responsive destination cards grid: 3 on row 1, Lighthouse + wide Moreshwar Island on row 2 */}
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+          {SITE_CONFIG.destinations.map((stop) => {
+            const isIslandHighlight = Boolean(stop.hasWaterActivities);
+            const waUrl = buildWhatsAppUrl(
+              `Hello ${SITE_CONFIG.brand.fullName}, I would like to enquire about visiting ${stop.name}${
+                isIslandHighlight ? ' and available water activities' : ''
+              }.`
+            );
+
+            if (isIslandHighlight) {
               return (
-                <button
+                <article
                   key={stop.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`destination-panel-${stop.id}`}
-                  onClick={() => setActiveId(stop.id)}
-                  className={`w-full text-left py-6 px-4 sm:px-5 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0E7490] ${
-                    isActive
-                      ? 'bg-[#F4F7FA] text-[#082032]'
-                      : 'bg-white text-slate-700 hover:bg-slate-50/80'
-                  }`}
+                  className="group md:col-span-2 lg:col-span-2 flex flex-col lg:flex-row bg-[#F4F7FA] border border-slate-200/90 rounded-sm overflow-hidden transition-shadow duration-200 hover:shadow-[0_12px_32px_rgba(8,32,50,0.08)]"
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                        <span
-                          className={`tabular-nums font-semibold ${
-                            isActive ? 'text-[#0E7490]' : 'text-slate-400'
-                          }`}
-                        >
-                          {stop.index}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>{stop.routeType}</span>
-                      </div>
-                      <h3
-                        className={`mt-1.5 font-display text-xl font-semibold tracking-tight ${
-                          isActive ? 'text-[#082032]' : 'text-slate-800'
-                        }`}
-                      >
-                        {stop.name}
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-500">{stop.placeholderTag}</p>
-                    </div>
-                    <ArrowRight
-                      className={`w-4 h-4 mt-1 shrink-0 transition-transform duration-200 ${
-                        isActive
-                          ? 'text-[#0E7490] translate-x-1'
-                          : 'text-slate-300'
-                      }`}
+                  <div className="relative lg:w-[50%] aspect-[4/3] lg:aspect-auto overflow-hidden bg-[#0D2F49] shrink-0">
+                    <CoastalImage
+                      src={stop.image}
+                      alt={stop.imageAlt}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                </button>
+
+                  <div className="flex flex-col flex-1 justify-between p-6 sm:p-8">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
+                        <span className="tabular-nums text-[#0E7490] font-semibold">
+                          {stop.index}.
+                        </span>
+                        <span>{stop.routeType}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-[#0E7490] font-semibold">
+                          Water Activities Available
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2.5 font-display text-2xl sm:text-[1.75rem] font-semibold text-[#082032] tracking-tight leading-snug">
+                        {stop.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs font-medium text-slate-500">
+                        {stop.subtitle}
+                      </p>
+
+                      <p className="mt-4 text-[15px] text-slate-600 leading-relaxed">
+                        {stop.summary}
+                      </p>
+
+                      {stop.waterActivities && stop.waterActivities.length > 0 && (
+                        <div className="mt-5 pt-5 border-t border-slate-200/90">
+                          <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#082032] mb-2.5">
+                            <Waves className="w-3.5 h-3.5 text-[#0E7490]" />
+                            <span>Featured Water Activities (Subject to Sea Conditions)</span>
+                          </p>
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs font-medium text-slate-700">
+                            {stop.waterActivities.map((activity) => (
+                              <li key={activity} className="flex items-center gap-2">
+                                <span
+                                  aria-hidden="true"
+                                  className="w-1 h-1 rounded-full bg-[#C2822A] shrink-0"
+                                />
+                                <span>{activity}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="mt-7 pt-5 border-t border-slate-200/90 flex flex-wrap items-center gap-4">
+                      <button
+                        type="button"
+                        onClick={() => onSelectDestinationBooking(stop.name)}
+                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#082032] hover:bg-[#0E7490] text-white text-sm font-semibold rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490]"
+                      >
+                        <span>Enquire for {stop.name}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+
+                      <a
+                        href={waUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#0E7490] transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        <span>WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
               );
-            })}
-          </div>
+            }
 
-          {/* Active destination preview panel */}
-          <div
-            id={`destination-panel-${activeDestination.id}`}
-            role="tabpanel"
-            className="lg:col-span-7 flex flex-col justify-between"
-          >
-            <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#0D2F49]">
-              <CoastalImage
-                key={activeDestination.id}
-                src={activeDestination.image}
-                alt={activeDestination.imageAlt}
-                className="w-full h-full object-cover animate-lightbox"
-              />
-            </div>
-
-            <div className="pt-7 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <div className="max-w-xl">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-500 mb-3">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#0E7490]" />
-                    <span>Best time: {activeDestination.bestTime}</span>
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Compass className="w-3.5 h-3.5 text-[#0E7490]" />
-                    <span>{activeDestination.routeType}</span>
-                  </span>
+            return (
+              <article
+                key={stop.id}
+                className="group flex flex-col bg-white border border-slate-200/85 rounded-sm overflow-hidden transition-shadow duration-200 hover:shadow-[0_12px_32px_rgba(8,32,50,0.08)]"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0D2F49]">
+                  <CoastalImage
+                    src={stop.image}
+                    alt={stop.imageAlt}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
                 </div>
 
-                <p className="text-[15px] text-slate-700 leading-relaxed">
-                  {activeDestination.summary}
-                </p>
+                <div className="flex flex-col flex-1 p-6">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-slate-500">
+                    <span className="tabular-nums text-[#0E7490] font-semibold">
+                      {stop.index}.
+                    </span>
+                    <span>{stop.routeType}</span>
+                  </div>
 
-                <ul className="mt-4 space-y-1.5 text-sm text-slate-600">
-                  {activeDestination.details.map((detail) => (
-                    <li key={detail} className="flex items-center gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="w-1 h-1 rounded-full bg-[#C2822A] shrink-0"
-                      />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-[#082032] tracking-tight leading-snug">
+                    {stop.name}
+                  </h3>
+                  <p className="mt-0.5 text-xs font-medium text-slate-500">
+                    {stop.subtitle}
+                  </p>
 
-              <button
-                type="button"
-                onClick={() => onSelectDestinationBooking(activeDestination.name)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 border border-[#082032] text-[#082032] hover:bg-[#082032] hover:text-white text-sm font-semibold rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490]"
-              >
-                <span>Plan This Route</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+                  <p className="mt-3.5 text-sm text-slate-600 leading-relaxed flex-1">
+                    {stop.summary}
+                  </p>
+
+                  <div className="mt-4 flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                    <Clock className="w-3.5 h-3.5 text-[#0E7490] shrink-0" />
+                    <span>Best window: {stop.bestTime}</span>
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onSelectDestinationBooking(stop.name)}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#082032] hover:text-[#0E7490] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490] rounded-sm"
+                    >
+                      <span>Plan Visit</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-[#0E7490] transition-colors"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

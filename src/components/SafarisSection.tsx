@@ -18,20 +18,20 @@ export function SafarisSection({onEnquireSafari}: SafarisSectionProps) {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-slate-200">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
-              Safari Experiences
+              Safari Packages
             </p>
             <h2
               id="safaris-heading"
               className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
               style={{fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)'}}
             >
-              Curated boat trips for calm mornings, islands, and open horizons.
+              Curated Konkan boat safaris for calm mornings, islands, and sunsets.
             </h2>
           </div>
 
           <p className="text-sm text-slate-600 max-w-sm leading-relaxed">
-            Below are editable sample itineraries with no fixed pricing shown. Share your
-            preferred date and group size to receive current schedules and rates.
+            Every package is tailored to your travel date and group size. Reach out via
+            WhatsApp or the enquiry form for current pricing and departure schedules.
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export function SafarisSection({onEnquireSafari}: SafarisSectionProps) {
           {SITE_CONFIG.experiences.map((safari, idx) => {
             const isLead = idx === 0;
             const waUrl = buildWhatsAppUrl(
-              `Hello ${SITE_CONFIG.brand.fullName}, I would like to enquire about the "${safari.title}" experience. Please share availability and rates.`
+              `Hello ${SITE_CONFIG.brand.fullName}, I would like to enquire about the "${safari.title}" package (${safari.route}). Please share pricing and available slots.`
             );
 
             return (
@@ -68,11 +68,9 @@ export function SafarisSection({onEnquireSafari}: SafarisSectionProps) {
                     <span className="tabular-nums text-[#0E7490] font-semibold">
                       {safari.index}.
                     </span>
-                    <span>{safari.duration}</span>
+                    <span>{safari.route}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{safari.groupNote}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{safari.priceLabel}</span>
+                    <span>Duration: {safari.duration}</span>
                   </div>
 
                   <h3 className="mt-3 font-display text-2xl font-semibold text-[#082032] leading-snug tracking-tight">
@@ -96,26 +94,38 @@ export function SafarisSection({onEnquireSafari}: SafarisSectionProps) {
                     ))}
                   </ul>
 
-                  {/* Functional enquiry actions */}
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => onEnquireSafari(safari.title)}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#082032] hover:bg-[#0E7490] text-white text-sm font-semibold rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
-                    >
-                      <span>Enquire Now</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </button>
+                  {/* Pricing line (strictly Contact for Pricing) */}
+                  <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <p className="text-[11px] font-medium tracking-wide text-slate-500">
+                        Pricing · {safari.groupNote}
+                      </p>
+                      <p className="mt-0.5 text-base font-semibold text-[#082032]">
+                        {safari.priceLabel}
+                      </p>
+                    </div>
+                  </div>
 
+                  {/* Functional enquiry actions */}
+                  <div className="mt-5 flex flex-wrap items-center gap-3.5">
                     <a
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#0E7490] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0E7490] hover:bg-[#0B5D73] text-white text-sm font-semibold rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
                     >
                       <MessageCircle className="w-4 h-4" />
-                      <span>WhatsApp Enquiry</span>
+                      <span>Enquire on WhatsApp</span>
                     </a>
+
+                    <button
+                      type="button"
+                      onClick={() => onEnquireSafari(safari.title)}
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 border border-slate-300 hover:border-[#082032] text-[#082032] text-sm font-semibold rounded-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+                    >
+                      <span>Booking Form</span>
+                      <ArrowUpRight className="w-4 h-4" />
+                    </button>
                   </div>
                 </div>
               </article>

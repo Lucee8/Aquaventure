@@ -9,6 +9,7 @@ import {Hero} from './components/Hero';
 import {Navbar} from './components/Navbar';
 import {ReviewsSection} from './components/ReviewsSection';
 import {SafarisSection} from './components/SafarisSection';
+import {ScrollReveal} from './components/ScrollReveal';
 import {WhyChooseSection} from './components/WhyChooseSection';
 import {buildWhatsAppUrl, SITE_CONFIG} from './config/siteConfig';
 
@@ -54,19 +55,40 @@ export default function App() {
 
       <main className="flex-1">
         <Hero onExploreClick={handleExploreClick} onBookClick={handleBookClick} />
-        <AboutSection />
-        <SafarisSection onEnquireSafari={handleEnquireSafari} />
-        <DestinationsSection
-          onSelectDestinationBooking={handleSelectDestinationBooking}
-        />
-        <GallerySection />
-        <WhyChooseSection />
-        <ReviewsSection />
-        <BookingSection
-          selectedSafari={selectedSafari}
-          onSafariChange={setSelectedSafari}
-          prefillMessage={prefillMessage}
-        />
+
+        <ScrollReveal>
+          <AboutSection />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <SafarisSection onEnquireSafari={handleEnquireSafari} />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <DestinationsSection
+            onSelectDestinationBooking={handleSelectDestinationBooking}
+          />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <GallerySection />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <WhyChooseSection />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <ReviewsSection />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <BookingSection
+            selectedSafari={selectedSafari}
+            onSafariChange={setSelectedSafari}
+            prefillMessage={prefillMessage}
+          />
+        </ScrollReveal>
       </main>
 
       <Footer />
@@ -76,8 +98,8 @@ export default function App() {
         href={floatWhatsAppUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Enquire with Aquaventure Boat Safaris on WhatsApp"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0E7490] hover:bg-[#0B5D73] text-white shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+        aria-label={`Enquire with ${SITE_CONFIG.brand.fullName} on WhatsApp`}
+        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.95] text-white shadow-lg transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
       >
         <MessageCircle className="w-5 h-5" />
       </a>

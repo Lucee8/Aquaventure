@@ -6,6 +6,7 @@ import {CoastalImage} from './CoastalImage';
 const FILTER_OPTIONS = [
   'All',
   'Boat Safaris',
+  'Water Activities',
   'Coast & Islands',
   'Sunsets & Wildlife',
 ] as const;

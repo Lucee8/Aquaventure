@@ -1,4 +1,4 @@
-import {SITE_CONFIG} from '../config/siteConfig';
+import {buildWhatsAppUrl, getTelHref, SITE_CONFIG} from '../config/siteConfig';
 
 export function Footer() {
   return (
@@ -52,7 +52,26 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300/90">
               <li>{SITE_CONFIG.contact.address}</li>
-              <li>{SITE_CONFIG.contact.phoneDisplay}</li>
+              <li>
+                <a
+                  href={getTelHref()}
+                  className="hover:text-white transition-colors tabular-nums"
+                >
+                  {SITE_CONFIG.contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={buildWhatsAppUrl(
+                    `Hello ${SITE_CONFIG.brand.fullName}, I would like to enquire about a boat safari.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  WhatsApp Enquiry
+                </a>
+              </li>
               <li>{SITE_CONFIG.contact.email}</li>
               <li className="text-xs text-slate-400">
                 {SITE_CONFIG.contact.operatingHours}

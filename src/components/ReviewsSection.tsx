@@ -12,20 +12,20 @@ export function ReviewsSection() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-slate-200">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
-              Customer Reviews
+              Testimonials
             </p>
             <h2
               id="reviews-heading"
               className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
               style={{fontSize: 'clamp(1.9rem, 3.2vw, 2.65rem)'}}
             >
-              Stories from future voyages.
+              Guest feedback &amp; sample reviews.
             </h2>
           </div>
 
           <p className="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed">
-            Sample review placeholders are shown below. Replace these entries with
-            verified guest testimonials once your live tours are underway.
+            All cards below are clearly marked sample placeholders—not verified guest
+            testimonials. Replace them in <code className="text-[#082032] font-medium">siteConfig.ts</code> once live reviews are collected.
           </p>
         </div>
 

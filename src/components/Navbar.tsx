@@ -41,6 +41,7 @@ export function Navbar({onBookClick}: NavbarProps) {
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
+          onClick={handleNavClick}
           className="font-display text-lg sm:text-xl lg:text-[1.4rem] font-semibold tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490] rounded-sm"
         >
           {SITE_CONFIG.brand.fullName}
