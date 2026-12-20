@@ -8,10 +8,10 @@ export function AboutSection() {
       aria-labelledby="about-heading"
       className="bg-white py-20 sm:py-24 lg:py-28 scroll-mt-16"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
           {/* Editorial coastal photograph */}
-          <div className="lg:col-span-6 relative">
+          <div className="lg:col-span-6 relative min-w-0">
             <div className="aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden rounded-sm bg-[#E9EFF5]">
               <CoastalImage
                 src={SITE_CONFIG.media.about.src}
@@ -22,7 +22,7 @@ export function AboutSection() {
           </div>
 
           {/* Editorial narrative */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
+          <div className="lg:col-span-6 flex flex-col justify-center min-w-0">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
               About Aquaventure
             </p>
@@ -30,7 +30,7 @@ export function AboutSection() {
             <h2
               id="about-heading"
               className="font-display text-[#082032] font-semibold tracking-tight leading-[1.18] text-balance"
-              style={{fontSize: 'clamp(1.85rem, 3.2vw, 2.6rem)'}}
+              style={{fontSize: 'clamp(1.7rem, 3.2vw, 2.6rem)'}}
             >
               {SITE_CONFIG.about.heading}
             </h2>

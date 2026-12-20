@@ -3,13 +3,13 @@ import {buildWhatsAppUrl, getTelHref, SITE_CONFIG} from '../config/siteConfig';
 export function Footer() {
   return (
     <footer className="bg-[#061826] text-slate-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10 pt-14 pb-20 sm:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand column */}
-          <div className="md:col-span-5">
+          <div className="sm:col-span-2 md:col-span-5">
             <a
               href="#top"
-              className="font-display text-2xl font-semibold text-white tracking-tight"
+              className="font-display text-xl sm:text-2xl font-semibold text-white tracking-tight"
             >
               {SITE_CONFIG.brand.fullName}
             </a>
@@ -28,7 +28,7 @@ export function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-slate-300 hover:text-white transition-colors"
+                    className="inline-block py-0.5 text-slate-300 hover:text-white transition-colors"
                   >
                     {link.label}
                   </a>
@@ -37,7 +37,7 @@ export function Footer() {
               <li>
                 <a
                   href="#booking"
-                  className="text-slate-300 hover:text-white transition-colors"
+                  className="inline-block py-0.5 text-slate-300 hover:text-white transition-colors"
                 >
                   Book Safari
                 </a>
@@ -46,16 +46,16 @@ export function Footer() {
           </div>
 
           {/* Contact details */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-3 min-w-0">
             <h3 className="text-xs font-semibold tracking-[0.14em] text-[#E6C38E] uppercase mb-4">
               Contact
             </h3>
-            <ul className="space-y-2.5 text-sm text-slate-300/90">
+            <ul className="space-y-2.5 text-sm text-slate-300/90 break-words">
               <li>{SITE_CONFIG.contact.address}</li>
               <li>
                 <a
                   href={getTelHref()}
-                  className="hover:text-white transition-colors tabular-nums"
+                  className="inline-block py-0.5 hover:text-white transition-colors tabular-nums"
                 >
                   {SITE_CONFIG.contact.phoneDisplay}
                 </a>
@@ -67,12 +67,12 @@ export function Footer() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="inline-block py-0.5 hover:text-white transition-colors"
                 >
                   WhatsApp Enquiry
                 </a>
               </li>
-              <li>{SITE_CONFIG.contact.email}</li>
+              <li className="break-all sm:break-words">{SITE_CONFIG.contact.email}</li>
               <li className="text-xs text-slate-400">
                 {SITE_CONFIG.contact.operatingHours}
               </li>
@@ -80,7 +80,7 @@ export function Footer() {
           </div>
 
           {/* Social links */}
-          <div className="md:col-span-2">
+          <div className="sm:col-span-2 md:col-span-2 min-w-0">
             <h3 className="text-xs font-semibold tracking-[0.14em] text-[#E6C38E] uppercase mb-4">
               Social
             </h3>
@@ -89,10 +89,10 @@ export function Footer() {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="text-slate-300 hover:text-white transition-colors"
+                    className="inline-block py-0.5 text-slate-300 hover:text-white transition-colors"
                   >
                     {item.label}{' '}
-                    <span className="text-xs text-slate-400 block">{item.handle}</span>
+                    <span className="text-xs text-slate-400 block break-words">{item.handle}</span>
                   </a>
                 </li>
               ))}

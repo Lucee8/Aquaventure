@@ -8,8 +8,8 @@ export function ReviewsSection() {
       aria-labelledby="reviews-heading"
       className="bg-white py-20 sm:py-24 lg:py-28 scroll-mt-16"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-slate-200">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-10 sm:pb-12 border-b border-slate-200">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
               Testimonials
@@ -17,7 +17,7 @@ export function ReviewsSection() {
             <h2
               id="reviews-heading"
               className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
-              style={{fontSize: 'clamp(1.9rem, 3.2vw, 2.65rem)'}}
+              style={{fontSize: 'clamp(1.7rem, 3.2vw, 2.65rem)'}}
             >
               Guest feedback &amp; sample reviews.
             </h2>
@@ -29,11 +29,11 @@ export function ReviewsSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
           {SITE_CONFIG.sampleReviews.map((review) => (
             <blockquote
               key={review.id}
-              className="flex flex-col justify-between bg-[#F4F7FA] border border-slate-200/80 rounded-sm p-7 sm:p-8"
+              className="min-w-0 last:md:col-span-2 last:lg:col-span-1 flex flex-col justify-between bg-[#F4F7FA] border border-slate-200/80 rounded-sm p-6 sm:p-8"
             >
               <div>
                 <div

@@ -212,7 +212,7 @@ export function BookingSection({
   );
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-base sm:text-sm text-[#082032] bg-white border rounded-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#0E7490] focus:border-[#0E7490]';
+    'w-full min-w-0 max-w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm text-[#082032] bg-white border rounded-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#0E7490] focus:border-[#0E7490]';
 
   return (
     <section
@@ -220,10 +220,10 @@ export function BookingSection({
       aria-labelledby="booking-heading"
       className="bg-[#F4F7FA] py-20 sm:py-24 lg:py-28 scroll-mt-16 border-t border-slate-200/80"
     >
-      <div id="contact" className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 scroll-mt-20">
+      <div id="contact" className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10 scroll-mt-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left column: official WhatsApp & phone + placeholder contact details */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
               Booking &amp; Contact
             </p>
@@ -269,11 +269,11 @@ export function BookingSection({
                 </div>
               </div>
 
-              <div className="flex items-start gap-3.5">
+              <div className="flex items-start gap-3.5 min-w-0">
                 <Mail className="w-4 h-4 text-[#0E7490] mt-1 shrink-0" />
-                <div>
+                <div className="min-w-0">
                   <dt className="text-xs font-medium text-slate-500">Email</dt>
-                  <dd className="mt-0.5 font-medium text-[#082032]">
+                  <dd className="mt-0.5 font-medium text-[#082032] break-all sm:break-words">
                     {SITE_CONFIG.contact.email}
                   </dd>
                 </div>
@@ -298,16 +298,16 @@ export function BookingSection({
                 href={directWhatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-6 py-3.5 bg-[#082032] hover:bg-[#0E7490] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-4 sm:px-6 py-3.5 bg-[#082032] hover:bg-[#0E7490] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all duration-200 text-center leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 <span>Chat on WhatsApp ({SITE_CONFIG.contact.whatsappDisplay})</span>
               </a>
             </div>
           </div>
 
           {/* Right column: Validated booking enquiry form */}
-          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-sm p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 min-w-0 bg-white border border-slate-200/90 rounded-sm p-5 sm:p-8 lg:p-10">
             <h3 className="font-display text-2xl font-semibold text-[#082032] tracking-tight">
               Booking Enquiry Form
             </h3>
@@ -357,13 +357,13 @@ export function BookingSection({
                       {buildSummaryText()}
                     </div>
 
-                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                    <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                       <a
                         href={buildWhatsAppUrl(buildSummaryText())}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setWhatsAppOpened(true)}
-                        className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>
@@ -374,7 +374,7 @@ export function BookingSection({
                       <button
                         type="button"
                         onClick={handleCopySummary}
-                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-slate-300 bg-white hover:bg-slate-50 active:scale-[0.985] text-[#082032] text-sm font-semibold rounded-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 border border-slate-300 bg-white hover:bg-slate-50 active:scale-[0.985] text-[#082032] text-sm font-semibold rounded-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         {copyStatus === 'copied' ? (
                           <>
@@ -395,7 +395,7 @@ export function BookingSection({
                           setSubmitted(false);
                           setWhatsAppOpened(false);
                         }}
-                        className="px-3 py-2.5 text-sm font-medium text-slate-600 hover:text-[#082032] underline underline-offset-4 cursor-pointer"
+                        className="min-h-[44px] px-3 py-2.5 text-sm font-medium text-slate-600 hover:text-[#082032] underline underline-offset-4 cursor-pointer text-center"
                       >
                         Edit Enquiry
                       </button>
@@ -622,12 +622,12 @@ export function BookingSection({
                 <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+                    className="inline-flex items-center justify-center gap-2.5 min-h-[48px] w-full sm:w-auto px-6 sm:px-7 py-3.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
                   >
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4 shrink-0" />
                     <span>Continue to WhatsApp Enquiry</span>
                   </button>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-500 text-center sm:text-right">
                     Routes to {SITE_CONFIG.contact.whatsappDisplay}
                   </p>
                 </div>

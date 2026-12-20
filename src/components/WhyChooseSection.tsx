@@ -7,17 +7,17 @@ export function WhyChooseSection() {
       aria-labelledby="why-choose-heading"
       className="bg-[#082032] text-white py-20 sm:py-24 lg:py-28 scroll-mt-16"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Editorial lead column */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 min-w-0">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#E6C38E] uppercase mb-3">
               Why Choose Us
             </p>
             <h2
               id="why-choose-heading"
               className="font-display text-white font-semibold tracking-tight leading-[1.15] text-balance"
-              style={{fontSize: 'clamp(1.9rem, 3.1vw, 2.55rem)'}}
+              style={{fontSize: 'clamp(1.7rem, 3.1vw, 2.55rem)'}}
             >
               Calm, safe, and welcoming journeys on every tide.
             </h2>
