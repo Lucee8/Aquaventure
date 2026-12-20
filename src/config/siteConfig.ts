@@ -106,9 +106,13 @@ export const SITE_CONFIG = {
   ],
 
   media: {
+    logo: {
+      src: 'https://imglink.cc/cdn/qru1K_js1I.png',
+      alt: 'Aquaventure Boating Devbag logo',
+    },
     hero: {
-      src: '/src/assets/images/konkan_hero_safari_boat_1797781514929.jpg',
-      alt: 'Shaded Indian Konkan passenger safari boat carrying families in orange life jackets across emerald-turquoise Arabian Sea waters near a coconut-palm coastline',
+      src: '/src/assets/images/hero_devbag_gold_teal_1797791841270.jpg',
+      alt: 'Sleek white and deep navy coastal touring boat cruising across turquoise-teal Arabian Sea waves near a palm-fringed Devbag headland at golden sunrise with seabirds overhead',
     },
     about: {
       src: '/src/assets/images/about_shaded_boat_1797675999827.jpg',

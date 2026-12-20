@@ -20,13 +20,13 @@ export function Hero({onExploreClick, onBookClick}: HeroProps) {
         alt={SITE_CONFIG.media.hero.alt}
         loading="eager"
         decoding="sync"
-        className="absolute inset-0 w-full h-full object-cover object-[56%_45%] sm:object-center scale-[1.01]"
+        className="absolute inset-0 w-full h-full object-cover object-[70%_48%] sm:object-[62%_50%] lg:object-center scale-[1.01]"
       />
 
       {/* Measured contrast scrim for crisp WCAG AA legibility */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-[#051829]/92 via-[#051829]/56 to-[#051829]/36"
+        className="absolute inset-0 bg-gradient-to-t from-[#051829]/88 via-[#051829]/42 to-[#051829]/18"
       />
 
       {/* Primary Hero Content */}

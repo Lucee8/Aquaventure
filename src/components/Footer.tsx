@@ -9,11 +9,17 @@ export function Footer() {
           <div className="sm:col-span-2 md:col-span-5">
             <a
               href="#top"
-              className="font-display text-xl sm:text-2xl font-semibold text-white tracking-tight"
+              aria-label={SITE_CONFIG.brand.fullName}
+              className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490] rounded-sm"
             >
-              {SITE_CONFIG.brand.fullName}
+              <img
+                src={SITE_CONFIG.media.logo.src}
+                alt={SITE_CONFIG.media.logo.alt}
+                referrerPolicy="no-referrer"
+                className="h-14 sm:h-16 w-auto object-contain drop-shadow-[0_1px_12px_rgba(255,255,255,0.35)]"
+              />
             </a>
-            <p className="mt-3 text-sm text-slate-300/85 leading-relaxed max-w-sm">
+            <p className="mt-4 text-sm text-slate-300/85 leading-relaxed max-w-sm">
               {SITE_CONFIG.brand.footerSummary}
             </p>
           </div>

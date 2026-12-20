@@ -58,13 +58,23 @@ export function Navbar({onBookClick}: NavbarProps) {
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 lg:h-20 flex items-center justify-between gap-3 lg:gap-8">
-          {/* Zone 1: Single text element wordmark (safe truncation on ultra-narrow screens) */}
+          {/* Zone 1: Brand logo */}
           <a
             href="#top"
             onClick={handleNavClick}
-            className="font-display text-[1.02rem] min-[375px]:text-lg sm:text-xl lg:text-[1.35rem] font-semibold tracking-tight whitespace-nowrap truncate min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490] rounded-sm"
+            aria-label={SITE_CONFIG.brand.fullName}
+            className="inline-flex items-center shrink-0 rounded-sm py-1 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7490]"
           >
-            {SITE_CONFIG.brand.fullName}
+            <img
+              src={SITE_CONFIG.media.logo.src}
+              alt={SITE_CONFIG.media.logo.alt}
+              referrerPolicy="no-referrer"
+              className={`h-11 sm:h-12 lg:h-14 w-auto object-contain select-none transition-all duration-200 ${
+                solidHeader
+                  ? ''
+                  : 'drop-shadow-[0_1px_10px_rgba(255,255,255,0.65)]'
+              }`}
+            />
           </a>
 
           {/* Zone 2: Concise single-line nav links (desktop >= 1024px prevents tablet crowding) */}
