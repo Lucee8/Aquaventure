@@ -1,53 +1,52 @@
+import {Anchor, Compass, ShieldCheck, Users} from 'lucide-react';
 import {SITE_CONFIG} from '../config/siteConfig';
+
+const PILLAR_ICONS = [ShieldCheck, Anchor, Compass, Users] as const;
 
 export function WhyChooseSection() {
   return (
     <section
       id="why-us"
       aria-labelledby="why-choose-heading"
-      className="bg-[#082032] text-white py-20 sm:py-24 lg:py-28 scroll-mt-16"
+      className="bg-[#082032] text-white py-14 sm:py-16 lg:py-20 scroll-mt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Editorial lead column */}
-          <div className="lg:col-span-4 lg:sticky lg:top-28 min-w-0">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#E6C38E] uppercase mb-3">
-              Why Choose Us
-            </p>
-            <h2
-              id="why-choose-heading"
-              className="font-display text-white font-semibold tracking-tight leading-[1.15] text-balance"
-              style={{fontSize: 'clamp(1.7rem, 3.1vw, 2.55rem)'}}
-            >
-              Calm, safe, and welcoming journeys on every tide.
-            </h2>
-            <p className="mt-5 text-[15px] text-slate-300 leading-relaxed max-w-[40ch]">
-              Great boat safaris rely on preparation, attentive handling, and genuine
-              hospitality. Replace or expand these core promises to match your fleet.
-            </p>
-          </div>
+        <div className="max-w-xl mb-8 sm:mb-10">
+          <p className="text-xs font-semibold tracking-[0.16em] text-[#7DD3E8] uppercase mb-2">
+            Why Choose Us
+          </p>
+          <h2
+            id="why-choose-heading"
+            className="font-display text-white font-semibold tracking-tight leading-[1.16] text-balance"
+            style={{fontSize: 'clamp(1.65rem, 3vw, 2.35rem)'}}
+          >
+            Calm, safe, and welcoming journeys on every tide.
+          </h2>
+        </div>
 
-          {/* Clean hairline-divided pillars */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 border-t border-white/15">
-            {SITE_CONFIG.whyChooseUs.map((pillar, idx) => (
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          {SITE_CONFIG.whyChooseUs.map((pillar, idx) => {
+            const Icon = PILLAR_ICONS[idx] ?? Compass;
+            return (
               <div
                 key={pillar.index}
-                className={`py-8 sm:pr-8 border-b border-white/15 ${
-                  idx % 2 === 1 ? 'sm:pl-8 sm:border-l sm:border-l-white/15' : ''
-                } ${idx === SITE_CONFIG.whyChooseUs.length - 1 ? 'sm:col-span-2 sm:pl-0 sm:border-l-0' : ''}`}
+                className="group rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/12 hover:border-[#7DD3E8]/35 p-4 sm:p-6 transition-all duration-200"
               >
-                <span className="text-xs font-semibold tabular-nums tracking-[0.14em] text-[#E6C38E]">
-                  {pillar.index}.
+                <span
+                  aria-hidden="true"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#0E7490]/25 text-[#7DD3E8] transition-colors duration-200 group-hover:bg-[#0E7490] group-hover:text-white"
+                >
+                  <Icon className="w-5 h-5" />
                 </span>
-                <h3 className="mt-2.5 font-display text-2xl font-medium text-white tracking-tight">
+                <h3 className="mt-4 font-display text-base sm:text-lg font-semibold text-white tracking-tight leading-snug">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-[15px] text-slate-300 leading-relaxed max-w-[54ch]">
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {pillar.description}
                 </p>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 import {useState} from 'react';
 import {MessageCircle} from 'lucide-react';
-import {AboutSection} from './components/AboutSection';
 import {BookingSection} from './components/BookingSection';
 import {DestinationsSection} from './components/DestinationsSection';
 import {Footer} from './components/Footer';
@@ -76,10 +75,6 @@ export default function App() {
 
         <ScrollReveal>
           <ReviewsSection />
-        </ScrollReveal>
-
-        <ScrollReveal>
-          <AboutSection />
         </ScrollReveal>
 
         <ScrollReveal>

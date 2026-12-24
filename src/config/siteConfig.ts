@@ -27,11 +27,7 @@ export interface DestinationStop {
   imageAlt: string;
 }
 
-export type GalleryCategory =
-  | 'Boat Safaris'
-  | 'Water Activities'
-  | 'Coast & Islands'
-  | 'Sunsets & Wildlife';
+export type GalleryCategory = 'Boating' | 'Nature' | 'Water Activities';
 
 export interface GalleryPhoto {
   id: string;
@@ -48,19 +44,21 @@ export interface WhyChoosePillar {
   description: string;
 }
 
-export interface SampleReview {
-  id: string;
-  quote: string;
-  authorLabel: string;
-  tripType: string;
-  rating: number;
+export interface GoogleReviewsConfig {
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  readReviewsUrl: string;
+  writeReviewUrl: string;
+  mapsEmbedUrl: string;
+  locationLabel: string;
 }
 
 /**
  * Centralized editable configuration for Aquaventure Boat Safaris.
  * Replace placeholder values below with your actual contact details,
  * harbor address, operating hours, WhatsApp number, package pricing,
- * durations, and verified guest reviews before publishing.
+ * and durations before publishing.
  */
 export const SITE_CONFIG = {
   brand: {
@@ -68,9 +66,9 @@ export const SITE_CONFIG = {
     fullName: 'Aquaventure Boat Safaris',
     tagline: "Discover the Magic of Konkan's Coastline.",
     heroSubtitle:
-      'Experience unforgettable boat safaris, scenic coastal destinations, dolphin sightings and exciting water adventures.',
+      'Explore beautiful beaches, peaceful backwaters and unforgettable boating adventures with Aquaventure.',
     footerSummary:
-      'Guided coastal boat safaris, calm backwater cruises, and memorable island outings operated with care and attention to guest safety.',
+      'Guided coastal boat safaris, calm backwater cruises, and island adventures in Devbag, Konkan.',
     copyrightYear: 2026,
   },
 
@@ -96,16 +94,16 @@ export const SITE_CONFIG = {
   ],
 
   navLinks: [
-    {label: 'About', href: '#about'},
     {label: 'Safaris', href: '#safaris'},
     {label: 'Destinations', href: '#destinations'},
     {label: 'Gallery', href: '#gallery'},
+    {label: 'Why Us', href: '#why-us'},
     {label: 'Reviews', href: '#reviews'},
   ],
 
   media: {
     logo: {
-      src: 'https://imglink.cc/cdn/qru1K_js1I.png',
+      src: 'https://plain-apac-prod-public.komododecks.com/202612/24/1Td0KhO8Y2VIOBfCrUEc/image.png',
       alt: 'Aquaventure Boating Devbag logo',
     },
     hero: {
@@ -320,7 +318,7 @@ export const SITE_CONFIG = {
       bestTime: 'Late Afternoon & Sunset',
       routeType: 'Estuary & Coast',
       summary:
-        'Where calm river waters meet the open Arabian Sea—offering shifting reflections, sweeping views, and serene golden-hour scenery from the boat deck.',
+        'Calm river waters meet the Arabian Sea for serene golden-hour cruising.',
       highlights: [
         'Panoramic confluence viewpoints',
         'Gentle estuarine cruising waters',
@@ -333,11 +331,11 @@ export const SITE_CONFIG = {
       id: 'nivti',
       index: '02',
       name: 'Nivti',
-      subtitle: 'Scenic Beach & Coastal Headland',
+      subtitle: 'Scenic Beach & Headland',
       bestTime: 'Morning to Late Afternoon',
       routeType: 'Shoreline Stretch',
       summary:
-        'A peaceful curved sandy shoreline framed by green headlands and rolling coastal waters—ideal for relaxed boat viewing and taking in the open coast.',
+        'A sweeping golden shoreline framed by green headlands and open sea views.',
       highlights: [
         'Sweeping palm-fringed coastline',
         'Calm morning light over the water',
@@ -354,7 +352,7 @@ export const SITE_CONFIG = {
       bestTime: 'Early Morning',
       routeType: 'Open Coastal Route',
       summary:
-        'Head out along calm morning sea waters for an opportunity to spot dolphins in their natural coastal habitat. Sightings depend on weather and sea conditions.',
+        'Head out on calm morning waters to spot wild dolphins in their habitat.',
       highlights: [
         'Scheduled around calm morning tides',
         'Respectful wildlife viewing pace',
@@ -371,7 +369,7 @@ export const SITE_CONFIG = {
       bestTime: 'Clear Morning & Daylight',
       routeType: 'Headland Sightseeing',
       summary:
-        'Cruise past dramatic green coastal cliffs topped by a classic shoreline lighthouse overlooking the Arabian Sea—offering memorable sea-level views.',
+        'Cruise beneath cliffside historic lighthouses overlooking the Arabian Sea.',
       highlights: [
         'Iconic cliffside coastal landmark',
         'Clear sightlines from shaded deck',
@@ -384,11 +382,11 @@ export const SITE_CONFIG = {
       id: 'moreshwar-island',
       index: '05',
       name: 'Moreshwar Island',
-      subtitle: 'Island Escape & Water Activities',
+      subtitle: 'Island & Water Activities',
       bestTime: 'Morning & Mid-Day',
-      routeType: 'Island & Activity Zone',
+      routeType: 'Island Stop',
       summary:
-        'A lively highlight of the coastal trip combining calm shallow island waters with optional guided water activities. Specific activity availability depends on daily sea and tide conditions.',
+        'Banana Boat, Jet Ski & Bumper Ride, subject to sea conditions.',
       highlights: [
         'Shallow turquoise coastal anchorage',
         'Family-friendly island atmosphere',
@@ -399,7 +397,6 @@ export const SITE_CONFIG = {
         'Banana Boat Ride',
         'Jet Ski Ride',
         'Bumper Ride',
-        'Guided Shore Activities',
       ],
       image: '/src/assets/images/konkan_moreshwar_activities_1797782785728.jpg',
       imageAlt: 'Indian families in life jackets enjoying guided banana boat water sports off the turquoise shore of Moreshwar Island',
@@ -412,7 +409,7 @@ export const SITE_CONFIG = {
       src: '/src/assets/images/konkan_hero_safari_boat_1797781514929.jpg',
       alt: 'Shaded Konkan family boat safari cruising across emerald Arabian Sea waters',
       title: 'Konkan Coastal Safari',
-      category: 'Boat Safaris',
+      category: 'Boating',
       caption: 'Morning departure carrying families in life jackets past palm-lined Konkan headlands.',
     },
     {
@@ -420,7 +417,7 @@ export const SITE_CONFIG = {
       src: '/src/assets/images/about_shaded_boat_1797675999827.jpg',
       alt: 'Shaded wooden sightseeing boat with neatly arranged life jackets at calm pier',
       title: 'Shaded Family Vessel',
-      category: 'Boat Safaris',
+      category: 'Boating',
       caption: 'Canopy-shaded seating and accessible safety gear prepared for calm estuary trips.',
     },
     {
@@ -444,7 +441,7 @@ export const SITE_CONFIG = {
       src: '/src/assets/images/konkan_nivti_beach_1797782786168.jpg',
       alt: 'Wide curved golden sandy beach and lush headland at Nivti along the Konkan coast',
       title: 'Nivti Shoreline',
-      category: 'Coast & Islands',
+      category: 'Nature',
       caption: 'Sweeping palm-lined sandy bay curving toward forested coastal cliffs.',
     },
     {
@@ -452,7 +449,7 @@ export const SITE_CONFIG = {
       src: '/src/assets/images/konkan_coastal_lighthouse_1797782785716.jpg',
       alt: 'Coastal lighthouse standing above a green laterite cliff overlooking the Arabian Sea',
       title: 'Lighthouse Cliff View',
-      category: 'Coast & Islands',
+      category: 'Nature',
       caption: 'Classic coastal lighthouse seen above rocky cliffs and swaying palms.',
     },
     {
@@ -460,7 +457,7 @@ export const SITE_CONFIG = {
       src: '/src/assets/images/safari_mangrove_backwater_1797675999465.jpg',
       alt: 'Mirror-smooth green backwater surrounded by coastal mangrove forests',
       title: 'Emerald Mangrove Corridor',
-      category: 'Coast & Islands',
+      category: 'Nature',
       caption: 'Sheltered backwater stretches offering stillness and dappled morning light.',
     },
     {
@@ -468,7 +465,7 @@ export const SITE_CONFIG = {
       src: '/src/assets/images/safari_dolphin_sunrise_1797675999850.jpg',
       alt: 'Two coastal dolphins leaping over calm sunlit swells at daybreak',
       title: 'Morning Dolphin Sighting',
-      category: 'Sunsets & Wildlife',
+      category: 'Nature',
       caption: 'Wild coastal dolphins gliding through golden sunrise swells on calm mornings.',
     },
     {
@@ -476,7 +473,7 @@ export const SITE_CONFIG = {
       src: '/src/assets/images/konkan_sangam_sunset_1797781517582.jpg',
       alt: 'Wooden safari boat gliding where a palm-fringed Konkan river meets the Arabian Sea at sunset',
       title: 'Sangam Sunset Confluence',
-      category: 'Sunsets & Wildlife',
+      category: 'Nature',
       caption: 'Warm evening skies reflected across the river mouth meeting the Arabian Sea.',
     },
   ] as GalleryPhoto[],
@@ -485,61 +482,36 @@ export const SITE_CONFIG = {
     {
       index: '01',
       title: 'Safety First',
-      description:
-        'Well-fitted life jackets, calm weather checks before departure, and clear pre-boarding guidance so every passenger steps aboard with confidence.',
+      description: 'Safety precautions and responsible boating.',
     },
     {
       index: '02',
       title: 'Experienced Crew',
-      description:
-        'Local boat handlers familiar with coastal currents, tides, sheltered channels, and scenic anchor points along your operating route.',
+      description: 'Experienced licensed boat driver and local crew.',
     },
     {
       index: '03',
-      title: 'Memorable Experiences',
-      description:
-        'Thoughtfully paced itineraries that leave generous time for views, quiet moments on the water, and candid coastal photography.',
+      title: 'Scenic Experiences',
+      description: 'Discover beautiful Konkan coastal routes.',
     },
     {
       index: '04',
-      title: 'Attentive Service',
-      description:
-        'Straightforward communication from initial enquiry to boarding time—helping families and groups plan smoothly without guesswork.',
-    },
-    {
-      index: '05',
-      title: 'Comfortable Boating',
-      description:
-        'Clean, canopy-shaded deck layouts designed to soften direct sun while preserving clear panoramic sightlines around the vessel.',
+      title: 'Family Friendly',
+      description: 'Welcoming boating experiences for families.',
     },
   ] as WhyChoosePillar[],
 
-  sampleReviews: [
-    {
-      id: 'rev-1',
-      quote:
-        'Sample review placeholder: Insert a genuine guest comment here describing the comfort of the boat, friendliness of the crew, and overall coastal sightseeing experience.',
-      authorLabel: '[Guest Name — Sample Placeholder]',
-      tripType: 'Backwater Safari',
-      rating: 5,
-    },
-    {
-      id: 'rev-2',
-      quote:
-        'Sample review placeholder: Replace this text with verified feedback from a family or small group who enjoyed the dolphin safari or coastal route.',
-      authorLabel: '[Family Traveler — Sample Placeholder]',
-      tripType: 'Dolphin Safari',
-      rating: 5,
-    },
-    {
-      id: 'rev-3',
-      quote:
-        'Sample review placeholder: Highlight an authentic quote about boarding ease, safety reassurance, and favorite lighthouse or shoreline views.',
-      authorLabel: '[Group Guest — Sample Placeholder]',
-      tripType: 'Nivti Lighthouse Safari',
-      rating: 5,
-    },
-  ] as SampleReview[],
+  googleReviews: {
+    eyebrow: 'Google Reviews',
+    heading: 'What Our Guests Say',
+    subtitle: 'Real experiences. Genuine memories.',
+    readReviewsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Aquaventure+Boat+Safaris+Devbag',
+    writeReviewUrl: 'https://g.page/r/CVsbDj8fD3CIEAE/review',
+    mapsEmbedUrl:
+      'https://maps.google.com/maps?q=Aquaventure%20Boat%20Safaris%20Devbag&t=&z=14&ie=UTF8&iwloc=&output=embed',
+    locationLabel: 'Aquaventure Boat Safaris · Devbag',
+  } as GoogleReviewsConfig,
 } as const;
 
 export function getSanitizedPhoneDigits(): string {

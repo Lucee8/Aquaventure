@@ -1,15 +1,13 @@
-import {FormEvent, useEffect, useState} from 'react';
+import {FormEvent, useEffect, useRef, useState} from 'react';
 import {
   Check,
-  Clock,
   Copy,
-  Mail,
-  MapPin,
   MessageCircle,
   Phone,
   Send,
 } from 'lucide-react';
 import {buildWhatsAppUrl, getTelHref, SITE_CONFIG} from '../config/siteConfig';
+import {CoastalImage} from './CoastalImage';
 
 interface BookingSectionProps {
   selectedSafari: string;
@@ -62,6 +60,7 @@ export function BookingSection({
   onSafariChange,
   prefillMessage = '',
 }: BookingSectionProps) {
+  const nameInputRef = useRef<HTMLInputElement>(null);
   const [form, setForm] = useState<BookingFormState>({
     name: '',
     phone: '',
@@ -215,115 +214,101 @@ export function BookingSection({
       : `Hello ${SITE_CONFIG.brand.fullName}, I would like to enquire about booking a boat safari.`
   );
 
+  const focusBookingForm = () => {
+    if (nameInputRef.current) {
+      nameInputRef.current.scrollIntoView({behavior: 'smooth', block: 'center'});
+      nameInputRef.current.focus({preventScroll: true});
+    }
+  };
+
   const inputBase =
-    'w-full min-w-0 max-w-full min-h-[46px] px-3.5 py-2.5 text-base sm:text-sm text-[#082032] bg-white border rounded-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#0E7490] focus:border-[#0E7490]';
+    'w-full min-w-0 max-w-full min-h-[44px] px-3 py-2 text-base sm:text-sm text-[#082032] bg-white border rounded-lg transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#0E7490] focus:border-[#0E7490]';
 
   return (
     <section
       id="booking"
       aria-labelledby="booking-heading"
-      className="bg-[#F4F7FA] py-20 sm:py-24 lg:py-28 scroll-mt-16 border-t border-slate-200/80"
+      className="bg-[#F4F8FA] py-14 sm:py-16 lg:py-20 scroll-mt-16 border-t border-slate-200/80"
     >
       <div id="contact" className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10 scroll-mt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          {/* Left column: official WhatsApp & phone + placeholder contact details */}
-          <div className="lg:col-span-5 min-w-0">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
-              Booking &amp; Contact
-            </p>
-            <h2
-              id="booking-heading"
-              className="font-display text-[#082032] font-semibold tracking-tight leading-[1.16] text-balance"
-              style={{fontSize: 'clamp(1.9rem, 3.1vw, 2.55rem)'}}
-            >
-              Plan your day on the water.
-            </h2>
-            <p className="mt-4 text-[15px] text-slate-600 leading-relaxed max-w-[46ch]">
-              Send your preferred safari package, travel date, and number of visitors.
-              Bookings and pricing are confirmed directly with our team on WhatsApp—no
-              online payment is collected on this website.
-            </p>
+        <div className="overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-[0_12px_36px_rgba(8,32,50,0.07)] grid grid-cols-1 lg:grid-cols-12">
+          {/* Left column: Visual Final CTA with coastal photography */}
+          <div className="relative lg:col-span-5 min-w-0 flex flex-col justify-between p-6 sm:p-8 lg:p-10 bg-[#061826] text-white overflow-hidden">
+            <CoastalImage
+              src={SITE_CONFIG.media.about.src}
+              alt={SITE_CONFIG.media.about.alt}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#051829]/92 via-[#051829]/72 to-[#051829]/55"
+            />
 
-            {/* Contact info */}
-            <dl className="mt-9 space-y-5 border-t border-slate-200 pt-7 text-sm">
-              <div className="flex items-start gap-3.5">
-                <MapPin className="w-4 h-4 text-[#0E7490] mt-1 shrink-0" />
-                <div>
-                  <dt className="text-xs font-medium text-slate-500">Boarding Point</dt>
-                  <dd className="mt-0.5 font-medium text-[#082032]">
-                    {SITE_CONFIG.contact.address}
-                  </dd>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <Phone className="w-4 h-4 text-[#0E7490] mt-1 shrink-0" />
-                <div>
-                  <dt className="text-xs font-medium text-slate-500">
-                    Phone &amp; WhatsApp
-                  </dt>
-                  <dd className="mt-0.5 font-semibold text-[#082032] tabular-nums">
-                    <a
-                      href={getTelHref()}
-                      className="hover:text-[#0E7490] transition-colors"
-                    >
-                      {SITE_CONFIG.contact.phoneDisplay}
-                    </a>
-                  </dd>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5 min-w-0">
-                <Mail className="w-4 h-4 text-[#0E7490] mt-1 shrink-0" />
-                <div className="min-w-0">
-                  <dt className="text-xs font-medium text-slate-500">Email</dt>
-                  <dd className="mt-0.5 font-medium text-[#082032] break-all sm:break-words">
-                    {SITE_CONFIG.contact.email}
-                  </dd>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <Clock className="w-4 h-4 text-[#0E7490] mt-1 shrink-0" />
-                <div>
-                  <dt className="text-xs font-medium text-slate-500">Operating Hours</dt>
-                  <dd className="mt-0.5 font-medium text-[#082032]">
-                    {SITE_CONFIG.contact.operatingHours}
-                  </dd>
-                  <dd className="mt-0.5 text-xs text-slate-500">
-                    {SITE_CONFIG.contact.seasonNote}
-                  </dd>
-                </div>
-              </div>
-            </dl>
-
-            <div className="mt-8 pt-7 border-t border-slate-200">
-              <a
-                href={directWhatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-4 sm:px-6 py-3.5 bg-[#082032] hover:bg-[#0E7490] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all duration-200 text-center leading-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+            <div className="relative z-10">
+              <p className="text-xs font-semibold tracking-[0.16em] text-[#7DD3E8] uppercase mb-2.5">
+                Book Your Ride
+              </p>
+              <h2
+                id="booking-heading"
+                className="font-display text-white font-semibold tracking-tight leading-[1.14] text-balance"
+                style={{fontSize: 'clamp(1.7rem, 3vw, 2.35rem)'}}
               >
-                <MessageCircle className="w-4 h-4 shrink-0" />
-                <span>Chat on WhatsApp ({SITE_CONFIG.contact.whatsappDisplay})</span>
+                Your Konkan Adventure Awaits
+              </h2>
+              <p className="mt-3 text-sm sm:text-[15px] text-slate-100/92 leading-relaxed max-w-[38ch]">
+                Ready to explore the coast? Get in touch with our team and plan your
+                boating experience.
+              </p>
+
+              <div className="mt-6 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3">
+                <button
+                  type="button"
+                  onClick={focusBookingForm}
+                  className="inline-flex items-center justify-center min-h-[46px] px-5 py-2.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-lg transition-all duration-200 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  Book Your Ride
+                </button>
+
+                <a
+                  href={directWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 bg-white/12 hover:bg-white/20 border border-white/55 text-white text-sm font-semibold rounded-lg transition-all duration-200 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="relative z-10 mt-8 pt-5 border-t border-white/20 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm text-white/90">
+              <a
+                href={getTelHref()}
+                className="inline-flex items-center gap-1.5 font-semibold hover:text-[#7DD3E8] transition-colors tabular-nums"
+              >
+                <Phone className="w-4 h-4 text-[#7DD3E8] shrink-0" aria-hidden="true" />
+                <span>{SITE_CONFIG.contact.phoneDisplay}</span>
               </a>
+              <span className="text-white/75">Confirmed directly on WhatsApp</span>
             </div>
           </div>
 
-          {/* Right column: Validated booking enquiry form */}
-          <div className="lg:col-span-7 min-w-0 bg-white border border-slate-200/90 rounded-sm p-5 sm:p-8 lg:p-10">
-            <h3 className="font-display text-2xl font-semibold text-[#082032] tracking-tight">
-              Booking Enquiry Form
-            </h3>
-            <p className="mt-1.5 text-sm text-slate-600">
-              Fields marked with <span className="text-[#B45309]">*</span> are required.
-            </p>
+          {/* Right column: Compact validated booking enquiry form */}
+          <div className="lg:col-span-7 min-w-0 p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+              <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#082032] tracking-tight">
+                Quick Booking Enquiry
+              </h3>
+              <p className="text-xs text-slate-500">
+                <span className="text-[#0E7490] font-semibold">*</span> Required fields
+              </p>
+            </div>
 
             {submitted ? (
               <div
                 role="status"
                 aria-live="polite"
-                className="mt-7 border border-[#0E7490]/30 bg-[#F0F9FB] rounded-sm p-6 animate-lightbox"
+                className="border border-[#0E7490]/30 bg-[#F0F9FB] rounded-xl p-5 sm:p-6 animate-lightbox"
               >
                 <div className="flex items-start gap-3">
                   <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#0E7490] text-white shrink-0 mt-0.5">
@@ -345,7 +330,7 @@ export function BookingSection({
                         <>
                           Please send the pre-filled message inside WhatsApp.{' '}
                           <span className="font-semibold text-[#082032]">
-                            Your booking is not confirmed until our team replies with
+                            Your booking is confirmed once our team replies with
                             availability.
                           </span>
                         </>
@@ -357,17 +342,17 @@ export function BookingSection({
                       )}
                     </p>
 
-                    <div className="mt-4 rounded-sm border border-slate-200 bg-white p-3.5 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                    <div className="mt-4 rounded-lg border border-slate-200 bg-white p-3.5 text-xs text-slate-700 whitespace-pre-line leading-relaxed">
                       {buildSummaryText()}
                     </div>
 
-                    <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+                    <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
                       <a
                         href={buildWhatsAppUrl(buildSummaryText())}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => setWhatsAppOpened(true)}
-                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
                       >
                         <MessageCircle className="w-4 h-4" />
                         <span>
@@ -378,7 +363,7 @@ export function BookingSection({
                       <button
                         type="button"
                         onClick={handleCopySummary}
-                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 border border-slate-300 bg-white hover:bg-slate-50 active:scale-[0.985] text-[#082032] text-sm font-semibold rounded-sm transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 border border-slate-300 bg-white hover:bg-slate-50 active:scale-[0.985] text-[#082032] text-sm font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         {copyStatus === 'copied' ? (
                           <>
@@ -415,16 +400,17 @@ export function BookingSection({
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="booking-name"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      className="block text-xs font-semibold text-slate-700 mb-1"
                     >
-                      Customer Name <span className="text-[#B45309]">*</span>
+                      Customer Name <span className="text-[#0E7490]">*</span>
                     </label>
                     <input
+                      ref={nameInputRef}
                       id="booking-name"
                       name="name"
                       type="text"
@@ -440,7 +426,7 @@ export function BookingSection({
                       }`}
                     />
                     {errors.name && (
-                      <p id="error-name" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      <p id="error-name" className="mt-1 text-xs font-medium text-[#B91C1C]">
                         {errors.name}
                       </p>
                     )}
@@ -449,9 +435,9 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="booking-phone"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      className="block text-xs font-semibold text-slate-700 mb-1"
                     >
-                      Mobile Number (India) <span className="text-[#B45309]">*</span>
+                      Mobile Number (India) <span className="text-[#0E7490]">*</span>
                     </label>
                     <input
                       id="booking-phone"
@@ -470,20 +456,20 @@ export function BookingSection({
                       }`}
                     />
                     {errors.phone && (
-                      <p id="error-phone" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      <p id="error-phone" className="mt-1 text-xs font-medium text-[#B91C1C]">
                         {errors.phone}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="booking-safari"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      className="block text-xs font-semibold text-slate-700 mb-1"
                     >
-                      Selected Safari Package <span className="text-[#B45309]">*</span>
+                      Safari Package <span className="text-[#0E7490]">*</span>
                     </label>
                     <select
                       id="booking-safari"
@@ -507,7 +493,7 @@ export function BookingSection({
                       </option>
                     </select>
                     {errors.safari && (
-                      <p id="error-safari" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      <p id="error-safari" className="mt-1 text-xs font-medium text-[#B91C1C]">
                         {errors.safari}
                       </p>
                     )}
@@ -516,7 +502,7 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="booking-email"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      className="block text-xs font-semibold text-slate-700 mb-1"
                     >
                       Email Address{' '}
                       <span className="text-slate-400 font-normal">(Optional)</span>
@@ -536,20 +522,20 @@ export function BookingSection({
                       }`}
                     />
                     {errors.email && (
-                      <p id="error-email" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      <p id="error-email" className="mt-1 text-xs font-medium text-[#B91C1C]">
                         {errors.email}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
                       htmlFor="booking-date"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      className="block text-xs font-semibold text-slate-700 mb-1"
                     >
-                      Preferred Travel Date <span className="text-[#B45309]">*</span>
+                      Preferred Travel Date <span className="text-[#0E7490]">*</span>
                     </label>
                     <input
                       id="booking-date"
@@ -566,7 +552,7 @@ export function BookingSection({
                       }`}
                     />
                     {errors.date && (
-                      <p id="error-date" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      <p id="error-date" className="mt-1 text-xs font-medium text-[#B91C1C]">
                         {errors.date}
                       </p>
                     )}
@@ -575,9 +561,9 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="booking-guests"
-                      className="block text-xs font-semibold text-slate-700 mb-1.5"
+                      className="block text-xs font-semibold text-slate-700 mb-1"
                     >
-                      Number of Visitors <span className="text-[#B45309]">*</span>
+                      Number of Visitors <span className="text-[#0E7490]">*</span>
                     </label>
                     <input
                       id="booking-guests"
@@ -597,7 +583,7 @@ export function BookingSection({
                       }`}
                     />
                     {errors.guests && (
-                      <p id="error-guests" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+                      <p id="error-guests" className="mt-1 text-xs font-medium text-[#B91C1C]">
                         {errors.guests}
                       </p>
                     )}
@@ -607,32 +593,32 @@ export function BookingSection({
                 <div>
                   <label
                     htmlFor="booking-message"
-                    className="block text-xs font-semibold text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-slate-700 mb-1"
                   >
-                    Additional Message{' '}
+                    Message{' '}
                     <span className="text-slate-400 font-normal">(Optional)</span>
                   </label>
                   <textarea
                     id="booking-message"
                     name="message"
-                    rows={4}
+                    rows={2}
                     value={form.message}
                     onChange={(e) => updateField('message', e.target.value)}
-                    placeholder="Share preferred timing (morning / sunset), children or senior guests, or water activity requests..."
+                    placeholder="Preferred timing, family/group details, or water activity requests..."
                     className={`${inputBase} border-slate-300 resize-y`}
                   />
                 </div>
 
-                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-2.5 min-h-[48px] w-full sm:w-auto px-6 sm:px-7 py-3.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
+                    className="inline-flex items-center justify-center gap-2 min-h-[46px] w-full sm:w-auto px-6 py-2.5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0E7490]"
                   >
-                    <Send className="w-4 h-4 shrink-0" />
+                    <Send className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Continue to WhatsApp Enquiry</span>
                   </button>
                   <p className="text-xs text-slate-500 text-center sm:text-right">
-                    Routes to {SITE_CONFIG.contact.whatsappDisplay}
+                    No online payment required
                   </p>
                 </div>
               </form>

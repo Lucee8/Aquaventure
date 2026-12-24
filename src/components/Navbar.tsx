@@ -111,7 +111,7 @@ export function Navbar({onBookClick}: NavbarProps) {
                   : 'bg-white text-[#082032] hover:bg-slate-100'
               }`}
             >
-              Book Your Safari
+              Book Your Ride
             </button>
 
             <button
@@ -159,7 +159,7 @@ export function Navbar({onBookClick}: NavbarProps) {
                 }}
                 className="w-full min-h-[48px] py-3.5 px-5 bg-[#0E7490] hover:bg-[#0B5D73] active:scale-[0.985] text-white text-sm font-semibold rounded-sm transition-all cursor-pointer"
               >
-                Book Your Safari
+                Book Your Ride
               </button>
             </div>
           </nav>
