@@ -119,7 +119,33 @@ export const SITE_CONFIG = {
   },
 
   about: {
-    heading: 'Authentic Konkan coastal boating guided with care and safety.',
+    eyebrow: 'About Aquaventure Boat Safaris',
+    heading: 'Experience the Beauty of Konkan with Us.',
+    summary:
+      'Discover beautiful islands, peaceful backwaters, scenic beaches and coastal landmarks with our local boating experiences at Devbag.',
+    highlights: [
+      {
+        id: 'safety-first',
+        title: 'Safety First',
+        description: 'Safety precautions and life jackets.',
+      },
+      {
+        id: 'local-experience',
+        title: 'Local Experience',
+        description: 'Experienced local boat crew.',
+      },
+      {
+        id: 'family-friendly',
+        title: 'Family Friendly',
+        description: 'Comfortable coastal boating.',
+      },
+      {
+        id: 'scenic-routes',
+        title: 'Scenic Routes',
+        description: 'Explore the beauty of Konkan.',
+      },
+    ],
+    // Preserved longer copy for reference or future detailed About page
     paragraphs: [
       'Aquaventure Boat Safaris brings together local coastal boating traditions and unhurried scenic sightseeing along the Konkan shoreline. From calm estuarine stretches to open Arabian Sea views, every outing is shaped around comfort and clear coastal horizons.',
       'Designed to welcome families, couples, and small groups alike, every voyage operates with safety-first precautions, well-fitted life jackets, and an experienced, licensed boat driver supported by local crew familiar with tides and sea conditions.',

@@ -1,18 +1,26 @@
+import {Anchor, Compass, ShieldCheck, Users} from 'lucide-react';
 import {SITE_CONFIG} from '../config/siteConfig';
 import {CoastalImage} from './CoastalImage';
+
+const HIGHLIGHT_ICONS = {
+  'safety-first': ShieldCheck,
+  'local-experience': Anchor,
+  'family-friendly': Users,
+  'scenic-routes': Compass,
+} as const;
 
 export function AboutSection() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-white py-20 sm:py-24 lg:py-28 scroll-mt-16"
+      className="bg-[#FAFDFE] border-t border-slate-200/80 py-12 sm:py-14 lg:py-16 scroll-mt-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-          {/* Editorial coastal photograph */}
-          <div className="lg:col-span-6 relative min-w-0">
-            <div className="aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden rounded-sm bg-[#E9EFF5]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-7 sm:gap-8 lg:gap-10">
+          {/* Compact coastal boat photograph */}
+          <div className="lg:col-span-4 min-w-0">
+            <div className="aspect-[16/10] lg:aspect-auto lg:h-[224px] overflow-hidden rounded-xl bg-[#E9EFF5] shadow-[0_8px_24px_rgba(8,32,50,0.08)] border border-slate-200/70">
               <CoastalImage
                 src={SITE_CONFIG.media.about.src}
                 alt={SITE_CONFIG.media.about.alt}
@@ -21,39 +29,49 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Editorial narrative */}
-          <div className="lg:col-span-6 flex flex-col justify-center min-w-0">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-3">
-              About Aquaventure
+          {/* Compact horizontal content & highlights */}
+          <div className="lg:col-span-8 min-w-0">
+            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.16em] text-[#0E7490] uppercase mb-2">
+              {SITE_CONFIG.about.eyebrow}
             </p>
 
             <h2
               id="about-heading"
               className="font-display text-[#082032] font-semibold tracking-tight leading-[1.18] text-balance"
-              style={{fontSize: 'clamp(1.7rem, 3.2vw, 2.6rem)'}}
+              style={{fontSize: 'clamp(1.5rem, 2.6vw, 2.15rem)'}}
             >
               {SITE_CONFIG.about.heading}
             </h2>
 
-            <div className="mt-6 space-y-4 text-[15px] sm:text-base text-slate-600 leading-[1.7] max-w-[60ch]">
-              {SITE_CONFIG.about.paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
+            <p className="mt-2.5 text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed max-w-[62ch]">
+              {SITE_CONFIG.about.summary}
+            </p>
 
-            {/* Clean hairline key facts — zero pills, zero nested boxes */}
-            <dl className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 border-t border-slate-200 pt-8">
-              {SITE_CONFIG.about.pillars.map((item) => (
-                <div key={item.label}>
-                  <dt className="text-xs font-medium tracking-wide text-slate-500">
-                    {item.label}
-                  </dt>
-                  <dd className="mt-1.5 text-sm font-semibold text-[#082032] leading-snug">
-                    {item.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            {/* Four compact highlights with icons */}
+            <ul className="mt-5 pt-5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+              {SITE_CONFIG.about.highlights.map((item) => {
+                const Icon =
+                  HIGHLIGHT_ICONS[item.id as keyof typeof HIGHLIGHT_ICONS] ?? Compass;
+                return (
+                  <li key={item.id} className="flex items-start gap-3 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#EBF6F9] text-[#0E7490] shrink-0 mt-0.5"
+                    >
+                      <Icon className="w-[18px] h-[18px]" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-[#082032] leading-snug">
+                        {item.title}
+                      </p>
+                      <p className="mt-0.5 text-xs sm:text-[13px] text-slate-600 leading-snug">
+                        {item.description}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </div>

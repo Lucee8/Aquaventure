@@ -57,10 +57,6 @@ export default function App() {
         <Hero onExploreClick={handleExploreClick} onBookClick={handleBookClick} />
 
         <ScrollReveal>
-          <AboutSection />
-        </ScrollReveal>
-
-        <ScrollReveal>
           <SafarisSection onEnquireSafari={handleEnquireSafari} />
         </ScrollReveal>
 
@@ -80,6 +76,10 @@ export default function App() {
 
         <ScrollReveal>
           <ReviewsSection />
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <AboutSection />
         </ScrollReveal>
 
         <ScrollReveal>
