@@ -2,16 +2,14 @@ export interface SafariExperience {
   id: string;
   index: string;
   title: string;
-  route: string;
-  category: string;
   duration: string;
-  groupNote: string;
   priceLabel: string;
   description: string;
-  highlights: string[];
+  specialFeature: string;
+  routePoints: string[];
   image: string;
   imageAlt: string;
-  featured?: boolean;
+  isFlagship?: boolean;
 }
 
 export interface DestinationStop {
@@ -147,86 +145,143 @@ export const SITE_CONFIG = {
   },
 
   /**
-   * Editable safari packages.
+   * Official Aquaventure Boat Safaris packages.
    * Keep priceLabel as "Contact for Pricing" until verified rates are confirmed.
    */
   experiences: [
     {
-      id: 'coastal-backwater-safari',
+      id: 'backwater-safari',
       index: '01',
-      title: 'Konkan Scenic Boat Safari',
-      route: 'Sangam · Nivti · Coastal Backwaters',
-      category: 'Coastal Sightseeing',
-      duration: '[Editable Duration]',
-      groupNote: 'Families & Groups',
+      title: 'Backwater Safari',
+      duration: '45 Minutes',
       priceLabel: 'Contact for Pricing',
       description:
-        'A relaxed coastal boat safari pairing calm estuary waters with wide shoreline views, palm-lined headlands, and comfortable shaded deck seating.',
-      highlights: [
-        'Shaded family-friendly vessel',
-        'Life jackets provided onboard',
-        'Direct WhatsApp scheduling',
+        'A calm coastal and estuary boat safari passing Tsunami Island, Mangroves, Mini Kerala, Bhogve Beach, Crocodile Shape Mountain, Devbag Sangam, and Seagulls Birds Island.',
+      specialFeature: 'Unlimited Hold at Tsunami Island',
+      routePoints: [
+        'Tsunami Island',
+        'Mangroves',
+        'Mini Kerala',
+        'Bhogve Beach',
+        'Crocodile Shape Mountain',
+        'Devbag Sangam',
+        'Seagulls Birds Island',
       ],
-      image: '/src/assets/images/konkan_hero_safari_boat_1797781514929.jpg',
-      imageAlt: 'Shaded Indian Konkan boat safari carrying families in life jackets along a palm-lined coastline',
-      featured: true,
+      image: '/src/assets/images/safari_mangrove_backwater_1797675999465.jpg',
+      imageAlt: 'Calm emerald mangrove backwater channel with boats gliding under coastal palms',
     },
     {
-      id: 'dolphin-sunrise-cruise',
+      id: 'dolphin-safari',
       index: '02',
-      title: 'Morning Dolphin Sighting Cruise',
-      route: 'Dolphin Point · Open Shoreline',
-      category: 'Coastal Wildlife',
-      duration: '[Editable Duration]',
-      groupNote: 'Nature Lovers',
+      title: 'Dolphin Safari',
+      duration: '1 Hour – 1 Hour 20 Minutes',
       priceLabel: 'Contact for Pricing',
       description:
-        'Set out during calm morning sea windows for scenic sunrise light and respectful dolphin watching. Wildlife sightings depend on natural sea conditions.',
-      highlights: [
-        'Calm morning departure window',
-        'Responsible viewing distance',
-        'Scenic open-sea horizon',
+        'Covers all seven backwater and estuary sightseeing points before continuing along Devbag Beach toward Dolphin Point for scenic open-sea viewing.',
+      specialFeature: 'Unlimited Hold at Tsunami Island',
+      routePoints: [
+        'Tsunami Island',
+        'Mangroves',
+        'Mini Kerala',
+        'Bhogve Beach',
+        'Crocodile Shape Mountain',
+        'Devbag Sangam',
+        'Seagulls Birds Island',
+        'Devbag Beach',
+        'Dolphin Point',
       ],
       image: '/src/assets/images/safari_dolphin_sunrise_1797675999850.jpg',
-      imageAlt: 'Two dolphins leaping gently across sunlit ocean waves at sunrise',
+      imageAlt: 'Two coastal dolphins leaping gently across sunlit morning ocean waves',
     },
     {
-      id: 'moreshwar-island-adventure',
+      id: 'nivti-golden-rock-safari',
       index: '03',
-      title: 'Moreshwar Island & Water Activities',
-      route: 'Moreshwar Island · Shallow Lagoon',
-      category: 'Island & Activities',
-      duration: '[Editable Duration]',
-      groupNote: 'Families & Adventure Seekers',
+      title: 'Nivti / Golden Rock Safari',
+      duration: '1 Hour 30 Minutes – 1 Hour 50 Minutes',
       priceLabel: 'Contact for Pricing',
       description:
-        'Combine a scenic boat ride to Moreshwar Island with optional guided water activities along shallow coastal waters, subject to tides and sea conditions.',
-      highlights: [
-        'Scenic island anchorage',
-        'Guided water activity options',
-        'Safety gear & crew supervision',
+        'Extends the backwater and dolphin route southward past Sargerao Rock, Fort Nivti, and Golden Rock to take in sweeping shoreline views at Nivti Beach.',
+      specialFeature: 'Unlimited Hold at Tsunami Island',
+      routePoints: [
+        'Tsunami Island',
+        'Mangroves',
+        'Mini Kerala',
+        'Bhogve Beach',
+        'Crocodile Shape Mountain',
+        'Devbag Sangam',
+        'Seagulls Birds Island',
+        'Devbag Beach',
+        'Dolphin Point',
+        'Sargerao Rock',
+        'Fort Nivti',
+        'Golden Rock',
+        'Nivti Beach',
       ],
-      image: '/src/assets/images/konkan_moreshwar_activities_1797782785728.jpg',
-      imageAlt: 'Guests wearing orange life jackets enjoying guided banana boat water activities off a palm-lined Konkan island',
+      image: '/src/assets/images/konkan_nivti_beach_1797782786168.jpg',
+      imageAlt: 'Wide curved golden sandy shoreline and lush headland at Nivti along the Konkan coast',
     },
     {
-      id: 'lighthouse-sunset-voyage',
+      id: 'nivti-lighthouse-safari',
       index: '04',
-      title: 'Lighthouse & Sunset Confluence Trip',
-      route: 'Lighthouse · Sangam Point',
-      category: 'Scenic & Sunset',
-      duration: '[Editable Duration]',
-      groupNote: 'Couples & Photographers',
+      title: 'Nivti Lighthouse Safari',
+      duration: '2 Hours 30 Minutes – 3 Hours',
       priceLabel: 'Contact for Pricing',
       description:
-        'Take in coastal cliff views toward the lighthouse headland before gliding gently past Sangam as evening light reflects across the water.',
-      highlights: [
-        'Coastal headland views',
-        'Calm golden-hour atmosphere',
-        'Private group enquiries welcome',
+        'Journey beyond Devbag Beach and Dolphin Point to coastal landmarks including the British-Time Old Lighthouse, Portuguese-Time New Lighthouse, Bali Point, Matarichi Chul, Turtle Shape Rock, and Birds Cave.',
+      specialFeature: 'Unlimited Hold at Tsunami Island',
+      routePoints: [
+        'Tsunami Island',
+        'Mangroves',
+        'Mini Kerala',
+        'Bhogve Beach',
+        'Crocodile Shape Mountain',
+        'Devbag Sangam',
+        'Seagulls Birds Island',
+        'Devbag Beach',
+        'Dolphin Point',
+        'British-Time Old Lighthouse',
+        'Portuguese-Time New Lighthouse',
+        'Bali Point',
+        'Matarichi Chul',
+        'Turtle Shape Rock',
+        'Birds Cave',
+      ],
+      image: '/src/assets/images/konkan_coastal_lighthouse_1797782785716.jpg',
+      imageAlt: 'Classic red and white coastal lighthouse perched on a green Konkan cliff above turquoise water',
+    },
+    {
+      id: 'nivti-lighthouse-via-golden-rock',
+      index: '05',
+      title: 'Nivti Lighthouse via Golden Rock',
+      duration: '3 Hours – 3 Hours 30 Minutes',
+      priceLabel: 'Contact for Pricing',
+      description:
+        'Our most comprehensive coastal route uniting every backwater, dolphin, Nivti / Golden Rock, and lighthouse sightseeing point into one extended 19-point boat safari.',
+      specialFeature: 'Unlimited Hold at Tsunami Island',
+      routePoints: [
+        'Tsunami Island',
+        'Mangroves',
+        'Mini Kerala',
+        'Bhogve Beach',
+        'Crocodile Shape Mountain',
+        'Devbag Sangam',
+        'Seagulls Birds Island',
+        'Devbag Beach',
+        'Dolphin Point',
+        'Sargerao Rock',
+        'Fort Nivti',
+        'Golden Rock',
+        'Nivti Beach',
+        'British-Time Old Lighthouse',
+        'Portuguese-Time New Lighthouse',
+        'Bali Point',
+        'Matarichi Chul',
+        'Turtle Shape Rock',
+        'Birds Cave',
       ],
       image: '/src/assets/images/konkan_sangam_sunset_1797781517582.jpg',
-      imageAlt: 'Wooden safari boat gliding where a palm-fringed Konkan river meets the Arabian Sea at sunset',
+      imageAlt: 'Wooden safari boat gliding along a sweeping palm-fringed Konkan coastline where river waters meet the Arabian Sea',
+      isFlagship: true,
     },
   ] as SafariExperience[],
 
@@ -439,23 +494,23 @@ export const SITE_CONFIG = {
       quote:
         'Sample review placeholder: Insert a genuine guest comment here describing the comfort of the boat, friendliness of the crew, and overall coastal sightseeing experience.',
       authorLabel: '[Guest Name — Sample Placeholder]',
-      tripType: 'Konkan Scenic Boat Safari',
+      tripType: 'Backwater Safari',
       rating: 5,
     },
     {
       id: 'rev-2',
       quote:
-        'Sample review placeholder: Replace this text with verified feedback from a family or small group who enjoyed the dolphin cruise or Moreshwar Island water activities.',
+        'Sample review placeholder: Replace this text with verified feedback from a family or small group who enjoyed the dolphin safari or coastal route.',
       authorLabel: '[Family Traveler — Sample Placeholder]',
-      tripType: 'Moreshwar Island & Water Activities',
+      tripType: 'Dolphin Safari',
       rating: 5,
     },
     {
       id: 'rev-3',
       quote:
-        'Sample review placeholder: Highlight an authentic quote about boarding ease, safety reassurance, and favorite sunset views shared at Sangam or Lighthouse.',
+        'Sample review placeholder: Highlight an authentic quote about boarding ease, safety reassurance, and favorite lighthouse or shoreline views.',
       authorLabel: '[Group Guest — Sample Placeholder]',
-      tripType: 'Lighthouse & Sunset Confluence Trip',
+      tripType: 'Nivti Lighthouse Safari',
       rating: 5,
     },
   ] as SampleReview[],

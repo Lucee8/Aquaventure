@@ -139,6 +139,9 @@ export function BookingSection({
 
   const buildSummaryText = () => {
     const formattedPhone = parseIndianMobile(form.phone) ?? form.phone.trim();
+    const matchedSafari = SITE_CONFIG.experiences.find(
+      (exp) => exp.title === form.safari
+    );
     const lines = [
       `Hello ${SITE_CONFIG.brand.fullName},`,
       '',
@@ -147,6 +150,7 @@ export function BookingSection({
       `• Mobile: ${formattedPhone}`,
       form.email.trim() ? `• Email: ${form.email.trim()}` : null,
       `• Safari Package: ${form.safari}`,
+      matchedSafari ? `• Duration: ${matchedSafari.duration}` : null,
       `• Preferred Date: ${form.date}`,
       `• Number of Visitors: ${form.guests}`,
       form.message.trim() ? `• Message: ${form.message.trim()}` : null,
@@ -495,7 +499,7 @@ export function BookingSection({
                     >
                       {SITE_CONFIG.experiences.map((exp) => (
                         <option key={exp.id} value={exp.title}>
-                          {exp.title}
+                          {exp.title} ({exp.duration})
                         </option>
                       ))}
                       <option value="Custom Private Charter / Group Trip">
